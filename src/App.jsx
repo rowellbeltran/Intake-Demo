@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 // ---------------- DATA ----------------
 const patients = [
-  { id: 1, name: "John Doe", mrn: "MRN-001", date: "2026-04-10", provider: "Dr. Smith", aprn: "Sarah Johnson, NP", stage: "Data Prepared", status: "New", exception: "None", readiness: 25 },
-  { id: 2, name: "Jane Roe", mrn: "MRN-002", date: "2026-04-11", provider: "Dr. Adams", aprn: "Michael Chen, PA-C", stage: "Data Validated", status: "In Progress", exception: "Missing Labs", readiness: 60 },
-  { id: 3, name: "Michael Lee", mrn: "MRN-003", date: "2026-04-05", provider: "Dr. Brown", aprn: "Emily Rodriguez, NP", stage: "Readiness Evaluated", status: "Completed", exception: "None", readiness: 100 },
-  { id: 4, name: "Sarah Johnson", mrn: "MRN-004", date: "2026-04-12", provider: "Dr. Wilson", aprn: "James Patterson, PA-C", stage: "Data Prepared", status: "New", exception: "Insurance Verification", readiness: 35 },
-  { id: 5, name: "Robert Martinez", mrn: "MRN-005", date: "2026-04-13", provider: "Dr. Garcia", aprn: "Lisa Wong, NP", stage: "Data Validated", status: "In Progress", exception: "None", readiness: 75 },
-  { id: 6, name: "Emily Chen", mrn: "MRN-006", date: "2026-04-14", provider: "Dr. Taylor", aprn: "David Kumar, PA-C", stage: "Patient Record Updated", status: "In Progress", exception: "Pending Approval", readiness: 50 },
-  { id: 7, name: "David Thompson", mrn: "MRN-007", date: "2026-04-15", provider: "Dr. Anderson", aprn: "Jennifer Lee, NP", stage: "Data Prepared", status: "New", exception: "None", readiness: 20 },
-  { id: 8, name: "Lisa Anderson", mrn: "MRN-008", date: "2026-04-16", provider: "Dr. Martinez", aprn: "Robert Thompson, PA-C", stage: "Data Validated", status: "In Progress", exception: "Lab Results Pending", readiness: 65 }
+  { id: 1, name: "John Doe", mrn: "MRN-001", date: "2026-04-10", provider: "Dr. Smith", nurse: "Sarah Johnson, RN", stage: "Data Prepared", status: "New", exception: "None", readiness: 25 },
+  { id: 2, name: "Jane Roe", mrn: "MRN-002", date: "2026-04-11", provider: "Dr. Adams", nurse: "Michael Chen, RN", stage: "Data Validated", status: "In Progress", exception: "Missing Labs", readiness: 60 },
+  { id: 3, name: "Michael Lee", mrn: "MRN-003", date: "2026-04-05", provider: "Dr. Brown", nurse: "Emily Rodriguez, RN", stage: "Readiness Evaluated", status: "Completed", exception: "None", readiness: 100 },
+  { id: 4, name: "Sarah Johnson", mrn: "MRN-004", date: "2026-04-12", provider: "Dr. Wilson", nurse: "James Patterson, RN", stage: "Data Prepared", status: "New", exception: "Insurance Verification", readiness: 35 },
+  { id: 5, name: "Robert Martinez", mrn: "MRN-005", date: "2026-04-13", provider: "Dr. Garcia", nurse: "Lisa Wong, RN", stage: "Data Validated", status: "In Progress", exception: "None", readiness: 75 },
+  { id: 6, name: "Emily Chen", mrn: "MRN-006", date: "2026-04-14", provider: "Dr. Taylor", nurse: "David Kumar, RN", stage: "Patient Record Updated", status: "In Progress", exception: "Pending Approval", readiness: 50 },
+  { id: 7, name: "David Thompson", mrn: "MRN-007", date: "2026-04-15", provider: "Dr. Anderson", nurse: "Jennifer Lee, RN", stage: "Data Prepared", status: "New", exception: "None", readiness: 20 },
+  { id: 8, name: "Lisa Anderson", mrn: "MRN-008", date: "2026-04-16", provider: "Dr. Martinez", nurse: "Robert Thompson, RN", stage: "Data Validated", status: "In Progress", exception: "Lab Results Pending", readiness: 65 }
 ];
 const defaultDetails = {
   visits: [],
@@ -97,12 +97,12 @@ const patientDetails = {
 const stages = ["Data Prepared","Data Validated","Patient Record Updated","Readiness Evaluated"];
 const colors = ["#2563eb","#14b8a6","#facc15","#16a34a"];
 const visitsToday = [
-  { id: 1, patient: "John Doe", time: "09:00 AM", provider: "Dr. Smith", aprn: "Sarah Johnson, NP", status: "Completed" },
-  { id: 2, patient: "Jane Roe", time: "09:30 AM", provider: "Dr. Adams", aprn: "Michael Chen, PA-C", status: "Completed" },
-  { id: 3, patient: "Michael Lee", time: "10:00 AM", provider: "Dr. Brown", aprn: "Emily Rodriguez, NP", status: "Pending" },
-  { id: 4, patient: "Sarah Johnson", time: "10:30 AM", provider: "Dr. Wilson", aprn: "James Patterson, PA-C", status: "Pending" },
-  { id: 5, patient: "Robert Martinez", time: "11:00 AM", provider: "Dr. Garcia", aprn: "Sarah Johnson, NP", status: "Completed" },
-  { id: 6, patient: "Emily Chen", time: "11:30 AM", provider: "Dr. Taylor", aprn: "Michael Chen, PA-C", status: "Pending" }
+  { id: 1, patient: "John Doe", time: "09:00 AM", provider: "Dr. Smith", nurse: "Sarah Johnson, RN", status: "Completed" },
+  { id: 2, patient: "Jane Roe", time: "09:30 AM", provider: "Dr. Adams", nurse: "Michael Chen, RN", status: "Completed" },
+  { id: 3, patient: "Michael Lee", time: "10:00 AM", provider: "Dr. Brown", nurse: "Emily Rodriguez, RN", status: "Pending" },
+  { id: 4, patient: "Sarah Johnson", time: "10:30 AM", provider: "Dr. Wilson", nurse: "James Patterson, RN", status: "Pending" },
+  { id: 5, patient: "Robert Martinez", time: "11:00 AM", provider: "Dr. Garcia", nurse: "Sarah Johnson, RN", status: "Completed" },
+  { id: 6, patient: "Emily Chen", time: "11:30 AM", provider: "Dr. Taylor", nurse: "Michael Chen, RN", status: "Pending" }
 ];
 const roiRequests = [
   { id: 1, patient: "John Doe", facility: "General Hospital", requestedDate: "2026-04-08", status: "Patient Signature Pending" },
@@ -251,7 +251,7 @@ function QueuePage({ patients, onSelect }) {
       <table style={{ width:"100%", borderCollapse:"collapse", background:"#fff", textAlign:"left" }}>
         <thead style={{ background:"#f8fafc" }}>
           <tr>
-            {["Patient","Date","Provider","APRN","Stage","Status","Exception","Readiness"].map(h=>(
+            {["Patient","Date","Provider","Nurse","Stage","Status","Exception","Readiness"].map(h=>(
               <th key={h} style={th}>{h}</th>
             ))}
           </tr>
@@ -262,7 +262,7 @@ function QueuePage({ patients, onSelect }) {
               <td style={td}>{p.name}</td>
               <td style={td}>{p.date}</td>
               <td style={td}>{p.provider}</td>
-              <td style={td}>{p.aprn}</td>
+              <td style={td}>{p.nurse}</td>
               <td style={td}>
                 <span style={{ 
                   padding: "3px 8px", 
@@ -311,40 +311,61 @@ function PatientRecord({ patient, onBack, onCreateROI }) {
     <div style={{ display:"flex", flexDirection:"column", gap:20 }}>
       <button style={backBtn} onClick={onBack}>← Back</button>
       <div style={card}>
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:20, marginBottom:20 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr 1fr", gap:16, marginBottom:20 }}>
           <div>
             <div style={{ fontSize:12, color:"#666" }}>Patient Name</div>
-            <div style={{ fontSize:16, fontWeight:"bold" }}>{patient.name}</div>
+            <div style={{ fontSize:14, fontWeight:"bold" }}>{patient.name}</div>
           </div>
           <div>
             <div style={{ fontSize:12, color:"#666" }}>MRN</div>
-            <div style={{ fontSize:16, fontWeight:"bold" }}>{patient.mrn}</div>
+            <div style={{ fontSize:14, fontWeight:"bold" }}>{patient.mrn}</div>
           </div>
           <div>
             <div style={{ fontSize:12, color:"#666" }}>Provider Name</div>
-            <div style={{ fontSize:16, fontWeight:"bold" }}>{patient.provider}</div>
+            <div style={{ fontSize:14, fontWeight:"bold" }}>{patient.provider}</div>
           </div>
           <div>
-            <div style={{ fontSize:12, color:"#666" }}>APRN</div>
-            <div style={{ fontSize:16, fontWeight:"bold" }}>{patient.aprn}</div>
+            <div style={{ fontSize:12, color:"#666" }}>Nurse</div>
+            <div style={{ fontSize:14, fontWeight:"bold" }}>{patient.nurse}</div>
           </div>
           <div>
             <div style={{ fontSize:12, color:"#666" }}>Visit Date</div>
-            <div style={{ fontSize:16, fontWeight:"bold" }}>{patient.date}</div>
+            <div style={{ fontSize:14, fontWeight:"bold" }}>{patient.date}</div>
           </div>
         </div>
         {/* MILESTONES */}
-        <div style={{ display:"flex", justifyContent:"space-between", position:"relative", marginTop:20 }}>
-          <div style={{ position:"absolute", top:15, left:0, right:0, height:4, background:"#ddd"}}/>
-          <div style={{ position:"absolute", top:15, left:0, width:`${(currentStageIndex/(stages.length-1))*100}%`, height:4, background:colors[currentStageIndex], transition:"width 0.3s" }}/>
+        <div style={{ display:"flex", justifyContent:"space-between", position:"relative", marginTop:32, paddingTop:24, paddingBottom:32, borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
+          {/* Background line */}
+          <div style={{ position:"absolute", top:44, left:"16px", right:"16px", height:5, background:"#e5e7eb", borderRadius: "3px" }}/>
+          
+          {/* Progress line - stops AT current stage milestone */}
+          <div style={{ 
+            position:"absolute", 
+            top:44, 
+            left:"16px", 
+            width: currentStageIndex > 0
+              ? `calc((100% - 32px) * ${currentStageIndex} / ${stages.length-1} - 2px)` 
+              : "0", 
+            height:5, 
+            background:colors[currentStageIndex], 
+            borderRadius: "3px", 
+            transition:"width 0.3s ease",
+            boxShadow: `0 3px 8px ${colors[currentStageIndex]}70`
+          }}/>
+          
+          {/* Milestone markers */}
           {stages.map((s,i)=>(
             <div key={s} style={{ textAlign:"center", zIndex:1 }}>
-              <div style={{ width:32,height:32,borderRadius:"50%",background:colors[i],color:"#fff",display:"flex",alignItems:"center",justifyContent:"center" }}>{i+1}</div>
-              <div style={{ fontSize:12 }}>{s}</div>
+              <div style={{ width:32, height:32, borderRadius:"50%", background:colors[i], color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight: "bold", fontSize: 14, border: "3px solid #fff", boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>
+                {i+1}
+              </div>
+              <div style={{ fontSize:12, marginTop: 8, fontWeight: "500", color: "#374151" }}>{s}</div>
             </div>
           ))}
         </div>
-        <ReadinessMeter value={patient.readiness}/>
+        <div style={{ marginTop:32 }}>
+          <ReadinessMeter value={patient.readiness}/>
+        </div>
       </div>
       {/* CARDS */}
       <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
@@ -575,12 +596,22 @@ function Checkbox({ label, obj, k, set }) {
   );
 }
 function ReadinessMeter({ value }) {
-  const color=value<40?"red":value<80?"orange":"green";
+  const color = value < 40 ? "#ef4444" : value < 80 ? "#f59e0b" : "#10b981";
   return (
-    <div style={{textAlign:"left", fontSize:14}}>
-      <div><b>Readiness:</b> {value}%</div>
-      <div style={{ background:"#ddd", height:8 }}>
-        <div style={{ width:value+"%", height:8, background:color }}/>
+    <div style={{ textAlign: "left", fontSize: 14 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+        <b style={{ fontSize: 15, color: "#1f2937" }}>Readiness</b>
+        <span style={{ fontSize: 18, fontWeight: "bold", color: color }}>{value}%</span>
+      </div>
+      <div style={{ background: "#e5e7eb", height: 12, borderRadius: 6, overflow: "hidden", boxShadow: "inset 0 1px 2px rgba(0,0,0,0.05)" }}>
+        <div style={{ 
+          width: value + "%", 
+          height: 12, 
+          background: `linear-gradient(90deg, ${color}, ${color})`,
+          borderRadius: 6,
+          transition: "width 0.4s ease",
+          boxShadow: `0 2px 4px ${color}40`
+        }}/>
       </div>
     </div>
   );
@@ -603,17 +634,17 @@ function DashboardPage({ patients }) {
   const inProgressCount = patients.filter(p => p.status === "In Progress").length;
   const completedCount = patients.filter(p => p.status === "Completed").length;
 
-  // Get unique APRNs with visit counts for today
+  // Get unique nurses with visit counts for today
   const aprnStats = {};
   visitsToday.forEach(v => {
-    if (!aprnStats[v.aprn]) {
-      aprnStats[v.aprn] = { total: 0, pending: 0, completed: 0 };
+    if (!aprnStats[v.nurse]) {
+      aprnStats[v.nurse] = { total: 0, pending: 0, completed: 0 };
     }
-    aprnStats[v.aprn].total++;
+    aprnStats[v.nurse].total++;
     if (v.status === "Pending") {
-      aprnStats[v.aprn].pending++;
+      aprnStats[v.nurse].pending++;
     } else {
-      aprnStats[v.aprn].completed++;
+      aprnStats[v.nurse].completed++;
     }
   });
 
@@ -721,20 +752,20 @@ function DashboardPage({ patients }) {
       </div>
 
       {/* APRN Summary - Full Width */}
-      <Card title="APRN Visit Summary - Today">
+      <Card title="Nurse Visit Assignments">
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ background: "#f8fafb" }}>
-              <th style={{ ...td, fontWeight: "bold", borderBottom: "2px solid #2563eb", textAlign: "left", padding: 12 }}>APRN</th>
+              <th style={{ ...td, fontWeight: "bold", borderBottom: "2px solid #2563eb", textAlign: "left", padding: 12 }}>Nurse</th>
               <th style={{ ...td, fontWeight: "bold", borderBottom: "2px solid #2563eb", textAlign: "center", padding: 12 }}>Upcoming</th>
               <th style={{ ...td, fontWeight: "bold", borderBottom: "2px solid #2563eb", textAlign: "center", padding: 12 }}>Completed</th>
               <th style={{ ...td, fontWeight: "bold", borderBottom: "2px solid #2563eb", textAlign: "center", padding: 12 }}>Total Visits</th>
             </tr>
           </thead>
           <tbody>
-            {Object.entries(aprnStats).map(([aprn, stats], idx) => (
-              <tr key={aprn} style={{ background: idx % 2 === 0 ? "#fff" : "#f9fafb", borderBottom: "1px solid #e5e7eb" }}>
-                <td style={{ ...td, fontSize: 13, padding: 12, fontWeight: "500" }}>{aprn}</td>
+            {Object.entries(aprnStats).map(([nurse, stats], idx) => (
+              <tr key={nurse} style={{ background: idx % 2 === 0 ? "#fff" : "#f9fafb", borderBottom: "1px solid #e5e7eb" }}>
+                <td style={{ ...td, fontSize: 13, padding: 12, fontWeight: "500" }}>{nurse}</td>
                 <td style={{ ...td, fontSize: 13, textAlign: "center", color: "#ef4444", fontWeight: "bold", padding: 12 }}>{stats.pending}</td>
                 <td style={{ ...td, fontSize: 13, textAlign: "center", color: "#16a34a", fontWeight: "bold", padding: 12 }}>{stats.completed}</td>
                 <td style={{ ...td, fontSize: 13, textAlign: "center", fontWeight: "bold", padding: 12, borderRadius: "4px", background: "#f3f4f6" }}>{stats.total}</td>

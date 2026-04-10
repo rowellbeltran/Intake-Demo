@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@uipath/cli": "^0.1.21",
+    "@uipath/uipath-typescript": "^1.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
